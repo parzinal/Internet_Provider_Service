@@ -1,0 +1,17 @@
+/.env
+/vendor/
+/storage/logs/*.log
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/exports/*
+!/storage/exports/.gitkeep
+/storage/keys/*
+!/storage/keys/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/uploads/*
+/keys/*
+*.pem
+*.key
+*.p12
+/.env.local

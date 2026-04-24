@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS work_orders (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    customer_name VARCHAR(160) NOT NULL,
+    customer_address VARCHAR(255) NOT NULL DEFAULT '',
+    customer_phone VARCHAR(60) NOT NULL DEFAULT '',
+    service_date DATE NOT NULL,
+    service_cable_tv TINYINT(1) NOT NULL DEFAULT 0,
+    service_internet TINYINT(1) NOT NULL DEFAULT 0,
+    issue_items_json JSON NOT NULL,
+    subscriber_signature_name VARCHAR(160) NOT NULL DEFAULT '',
+    amount_paid VARCHAR(60) NOT NULL DEFAULT '',
+    sketch_notes TEXT NULL,
+    technician_name VARCHAR(160) NOT NULL DEFAULT '',
+    created_by INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT fk_work_orders_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL,
+    INDEX idx_work_orders_created_at (created_at),
+    INDEX idx_work_orders_service_date (service_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
